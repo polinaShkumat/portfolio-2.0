@@ -1,0 +1,549 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{font-family:Arial, sans-serif;
+  background:#080808;
+  color:#f4efe7;
+  line-height:1.7;
+}
+
+.site-header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+
+  padding:20px 6%;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(14px);
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+  font-size:14px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.nav{
+  display:flex;
+  gap:26px;
+}
+
+.nav a{
+  color:#f4efe7;
+  text-decoration:none;
+  font-size:13px;
+  text-transform:uppercase;
+  opacity:0.85;
+}
+
+.nav a:hover{
+  color:#d89b8b;
+}
+
+.menu-btn{
+  display:none;
+
+  background:#d89b8b;
+  border:none;
+
+  padding:10px 18px;
+
+  border-radius:30px;
+
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+
+  padding:160px 6% 100px;
+
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:60px;
+  align-items:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #2a0f14 0%,
+    #4a1c22 30%,
+    #6d2932 60%,
+    #1a0d11 100%
+  );
+}
+.hero {
+    position: relative;
+    overflow: hidden; /* Чтобы фото не вылезало за границы экрана */
+    height: 100vh;
+}
+
+.hero-main-photo {
+    position: absolute;
+    bottom: 0; /* Прижимаем к низу или центру */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70vh; /* Размер зависит от высоты экрана, чтобы фото всегда влезало */
+    max-width: 800px;
+}
+
+.hero-main-photo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,0.5)); /* Добавляет мягкую тень под вырезанный силуэт */
+}
+
+.hero-title {
+    position: relative;
+    z-index: 2; /* Заголовок ПЕРЕД фотографией */
+    mix-blend-mode: difference; /* Эффектный про вид: текст меняет цвет, накладываясь на фото */
+}
+.hero-left{
+  max-width:760px;
+}
+
+.hero-right{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.label{
+  color:#d89b8b;
+
+  text-transform:uppercase;
+  letter-spacing:2px;
+
+  font-size:13px;
+  font-weight:700;
+
+  margin-bottom:18px;
+}
+
+h1{
+  font-family:Georgia, serif;
+
+  font-size:clamp(46px, 8vw, 92px);
+
+  line-height:0.95;
+
+  margin-bottom:30px;
+
+  text-transform:uppercase;
+}
+
+h2{
+  font-family:Georgia, serif;
+
+  font-size:clamp(34px, 5vw, 62px);
+
+  line-height:1;
+
+  margin-bottom:26px;
+
+  text-transform:uppercase;
+}
+
+h3{
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+.hero-text{
+  color:#e5d8d1;
+
+  max-width:620px;
+
+  font-size:18px;
+
+  margin-bottom:32px;
+}
+
+.main-btn{
+  display:inline-block;
+
+  padding:14px 24px;
+
+  background:#d89b8b;
+  color:#111;
+
+  text-decoration:none;
+
+  border-radius:30px;
+
+  font-weight:700;
+}
+
+/* INSTAX */
+
+.instax-frame{
+  background:#f6f1ea;
+
+  padding:18px 18px 70px;
+
+  border-radius:2px;
+
+  width:320px;
+
+  box-shadow:
+  0 30px 60px rgba(0,0,0,0.35);
+
+  transform:rotate(-3deg);
+
+  transition: 1s ease;
+}
+.evidence-grid {
+    display: flex;
+    flex-direction: row; /* В ряд */
+    justify-content: space-between; /* Одинаковое расстояние по всей ширине */
+    width: 100%; /* На всю ширину */
+    padding: 0 10%; /* Отступы по бокам */
+}
+
+.instax-frame:hover{
+  transform:rotate(0deg) scale(1.03);
+}
+
+.instax-frame img{
+  width:100%;
+  height:380px;
+
+  object-fit:cover;
+
+  display:block;
+}
+
+.instax-frame span{
+  display:block;
+
+  margin-top:18px;
+
+  text-align:center;
+
+  color:#3b2a2a;
+
+  font-family:Georgia, serif;
+  font-size:18px;
+}
+
+/* ABOUT */
+
+.intro{
+  padding:100px 6%;
+
+  background:#f4efe7;
+  color:#111;
+
+  display:grid;
+  grid-template-columns:1.4fr 0.6fr;
+  gap:50px;
+}
+
+.stats{
+  display:grid;
+  gap:20px;
+}
+
+.stats div{
+  border-bottom:1px solid #ccbdb0;
+  padding-bottom:20px;
+}
+
+.stats h3{
+  font-size:56px;
+  font-family:Georgia, serif;
+}
+
+/* SKILLS */
+
+.skills{
+  padding:100px 6%;
+}
+
+.friends-gallery{
+  margin-top:20px;
+  margin-bottom:60px;
+
+  display:flex;
+flex-direction: row; 
+    gap: 150px; /* Устанавливает ровно 100px между каждой фоткой */
+    align-items: center;
+}
+
+
+
+
+.mini-instax{
+  width:210px;
+
+  background:#f6f1ea;
+
+  padding:12px 12px 45px;
+
+  border-radius:px;
+
+  box-shadow:
+  0 20px 40px rgba(0,0,0,0.3);
+
+  transition:1s ease;
+}
+
+.mini-instax:nth-child(1){
+  transform:rotate(-6deg);
+}
+
+.mini-instax:nth-child(2){
+  transform:rotate(3deg);
+}
+
+.mini-instax:nth-child(3){
+  transform:rotate(-2deg);
+}
+
+.mini-instax:hover{
+  transform:rotate(0deg) scale(1.05);
+}
+
+.mini-instax img{
+  width:100%;
+  height:240px;
+
+  object-fit:cover;
+
+  display:block;
+}
+
+.mini-instax span{
+  display:block;
+
+  margin-top:5px;
+
+  text-align:center;
+
+  color:#2a2a2a;
+
+  font-family:Georgia, serif;
+}
+
+.skill-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+
+.skill-card{
+  background:#161616;
+
+  padding:40px;
+
+  border-radius:18px;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.skill-card span{
+  color:#d89b8b;
+
+  font-size:54px;
+
+  font-family:Georgia, serif;
+}
+
+/* JOURNEY */
+
+.journey{
+  padding:100px 6%;
+
+  background:#6d2932;
+
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:50px;
+}
+
+.timeline{
+  display:grid;
+  gap:20px;
+}
+
+.timeline-item{
+  background:rgba(0,0,0,0.25);
+
+  padding:28px;
+
+  border-radius:18px;
+
+
+border-left:4px solid #d89b8b;
+}
+
+/* EVIDENCE */
+
+.evidence{
+  padding:100px 6%;
+}
+
+.evidence-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap: 20px;
+}
+
+.evidence-card{
+  background:#171717;
+
+  padding: 30px;
+
+  border-radius:25px;
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  transition:0.3s ease;
+}
+
+.evidence-card:hover{
+  transform:translateY(-8px);
+}
+
+/* QUOTE */
+
+.quote-section{
+  padding:120px 6%;
+
+  background:
+  linear-gradient(
+    135deg,
+    #2a0f14,
+    #5a212b
+  );
+
+  text-align:center;
+}
+
+blockquote{
+  max-width:900px;
+  margin:auto;
+
+  font-family:Georgia, serif;
+
+  font-size:clamp(34px, 5vw, 58px);
+
+  line-height:1.1;
+}
+
+/* PLAN */
+
+.plan{
+  padding:100px 6%;
+
+    background: #6d2932
+}
+
+.plan-content{
+  max-width:900px;
+}
+
+.plan-box{
+  background:#171717;
+
+  color:#f4efe7;
+
+  padding:30px;
+
+  border-radius:18px;
+
+  margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+  padding:30px 6%;
+background-color: #4a1c22 ;
+  text-align:center;
+}
+
+/* ANIMATION */
+
+.fade-in{
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.8s ease;
+}
+
+.fade-in.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav{
+    position:absolute;
+
+    top:80px;
+    right:6%;
+
+    background:#161616;
+
+    padding:24px;
+
+    border-radius:18px;
+
+    display:none;
+
+    flex-direction:column;
+  }
+
+  .nav.active{
+    display:flex;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .hero-right{
+    margin-top:30px;
+  }
+
+  .instax-frame{
+    width:100%;
+    max-width:320px;
+  }
+
+  .intro,
+  .journey,
+  .skill-grid,
+  .evidence-grid{
+    grid-template-columns:1fr;
+  }
+
+  .friends-gallery{
+    justify-content:center;
+  }
+}
